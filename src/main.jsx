@@ -12,7 +12,26 @@ const config={
  activities:{label:"Atividades",table:"activities",fields:[["topic_id","Tema"],["title","Título"],["instructions","Instruções"],["questions","Questões (JSON)"]]},
  notices:{label:"Avisos",table:"notices",fields:[["title","Título"],["body","Texto do aviso"]]}
 };
-function getVideoEmbed(url){\n if(!url)return null;\n try{const u=new URL(url);if(u.hostname.includes("tiktok.com")){const match=u.pathname.match(/\\/video\\/(\\d+)/);return match?`https://www.tiktok.com/player/v1/${match[1]}`:null;}if(u.hostname.includes("youtu.be")){const id=u.pathname.split("/").filter(Boolean)[0];return id?`https://www.youtube-nocookie.com/embed/${id}`:null;}if(u.hostname.includes("youtube.com")){const id=u.searchParams.get("v")||u.pathname.match(/\\/(?:shorts|embed)\\/([^/?]+)/)?.[1];return id?`https://www.youtube-nocookie.com/embed/${id}`:null;}return null;}catch{return null;}\n}\nfunction App(){
+function getVideoEmbed(url){
+ if(!url)return null;
+ try{
+  const u=new URL(url);
+  if(u.hostname.includes("tiktok.com")){
+   const match=u.pathname.match(/\/video\/(\d+)/);
+   return match?`https://www.tiktok.com/player/v1/${match[1]}`:null;
+  }
+  if(u.hostname.includes("youtu.be")){
+   const id=u.pathname.split("/").filter(Boolean)[0];
+   return id?`https://www.youtube-nocookie.com/embed/${id}`:null;
+  }
+  if(u.hostname.includes("youtube.com")){
+   const id=u.searchParams.get("v")||u.pathname.match(/\/(?:shorts|embed)\/([^/?]+)/)?.[1];
+   return id?`https://www.youtube-nocookie.com/embed/${id}`:null;
+  }
+  return null;
+ }catch{return null;}
+}
+function App(){
 const[session,S]=useState(null),[profile,P]=useState(null),[collections,C]=useState(seeds),[topics,T]=useState([]),[lessons,L]=useState([]),[page,G]=useState("inicio"),[chosen,H]=useState(null),[auth,A]=useState(false),[register,R]=useState(false),[email,E]=useState(""),[password,W]=useState(""),[name,N]=useState(""),[msg,M]=useState(""),[tab,B]=useState("collections"),[rows,Rows]=useState([]),[editing,Edit]=useState(null),[values,Vals]=useState({}),[saving,Saving]=useState(false),[noticeMsg,NMsg]=useState(""),[question,Q]=useState(""),[answer,Ans]=useState(""),[asking,Ask]=useState(false),[notices,Notices]=useState([]);
 useEffect(()=>{db.auth.getSession().then(({data})=>S(data.session));const{data:{subscription}}=db.auth.onAuthStateChange((_,s)=>S(s));return()=>subscription.unsubscribe()},[]);
 useEffect(()=>{(async()=>{const[c,t,l]=await Promise.all([db.from("collections").select("*").eq("published",true).order("sort_order"),db.from("topics").select("*").eq("published",true).order("sort_order"),db.from("lessons").select("*").eq("published",true).order("sort_order")]);if(c.data?.length)C(c.data);if(t.data)T(t.data);if(l.data)L(l.data);const{data:n}=await db.from("notices").select("*").eq("published",true).order("created_at",{ascending:false});if(n)Notices(n)})()},[]);
