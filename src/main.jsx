@@ -7,7 +7,7 @@ const seeds=[{id:"ww2",title:"Segunda Guerra Mundial",period:"1939–1945",descr
 const config={
  collections:{label:"Coleções",table:"collections",fields:[["title","Título"],["period","Período"],["description","Descrição"],["cover_url","URL da imagem de capa"],["sort_order","Ordem de exibição"]]},
  topics:{label:"Temas e resumos",table:"topics",fields:[["collection_id","Coleção"],["title","Título"],["summary","Período / referência"],["body","Resumo (aprox. 15 linhas)"],["image_url","URL da imagem histórica"],["sort_order","Ordem de exibição"]]},
- lessons:{label:"Videoaulas",table:"lessons",fields:[["topic_id","Tema"],["title","Título"],["description","Descrição"],["video_url","Link do vídeo"],["duration_minutes","Duração (minutos)"],["sort_order","Ordem de exibição"]]},
+ lessons:{label:"Videoaulas",table:"lessons",fields:[["topic_id","Tema"],["title","Título"],["description","Descrição"],["video_url","Link do vídeo (TikTok ou YouTube)"],["duration_minutes","Duração (minutos)"],["sort_order","Ordem de exibição"]]},
  materials:{label:"Materiais",table:"materials",fields:[["topic_id","Tema"],["title","Título"],["description","Descrição"],["file_url","Link do arquivo"],["material_type","Tipo (pdf/link)"],["sort_order","Ordem de exibição"]]},
  activities:{label:"Atividades",table:"activities",fields:[["topic_id","Tema"],["title","Título"],["instructions","Instruções"],["questions","Questões (JSON)"]]},
  notices:{label:"Avisos",table:"notices",fields:[["title","Título"],["body","Texto do aviso"]]}
