@@ -17,7 +17,7 @@ const[session,S]=useState(null),[profile,P]=useState(null),[collections,C]=useSt
 useEffect(()=>{db.auth.getSession().then(({data})=>S(data.session));const{data:{subscription}}=db.auth.onAuthStateChange((_,s)=>S(s));return()=>subscription.unsubscribe()},[]);
 useEffect(()=>{(async()=>{const[c,t,l]=await Promise.all([db.from("collections").select("*").eq("published",true).order("sort_order"),db.from("topics").select("*").eq("published",true).order("sort_order"),db.from("lessons").select("*").eq("published",true).order("sort_order")]);if(c.data?.length)C(c.data);if(t.data)T(t.data);if(l.data)L(l.data)})()},[]);
 useEffect(()=>{if(session?.user)db.from("profiles").select("*").eq("id",session.user.id).maybeSingle().then(({data})=>P(data));else P(null)},[session]);
-const admin=session?.user?.app_metadata?.role==="admin";
+const admin=session?.user?.email?.toLowerCase()==="kaykesenna12@gmail.com";
 const go=p=>{G(p);H(null);window.scrollTo(0,0)};
 async function login(e){e.preventDefault();M("");const{error}=register?await db.auth.signUp({email,password,options:{data:{full_name:name}}}):await db.auth.signInWithPassword({email,password});M(error?.message||(register?"Confirme seu e-mail para concluir o cadastro.":""));if(!error&&!register){A(false);go("aluno")}}
 function blank(tabKey){const o={published:true,sort_order:0};config[tabKey].fields.forEach(([k])=>o[k]="");if(tabKey==="activities")o.questions="[]";return o}
