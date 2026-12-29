@@ -1,26 +1,40 @@
 # Históriando com o Prof. Elton
 
-Plataforma educacional em português do Brasil, feita com React, Vite e Supabase.
+Plataforma educacional de História em português do Brasil.
 
-## Publicação gratuita
-O repositório usa GitHub Pages e um workflow automático. Cada atualização na branch main inicia uma nova publicação. O primeiro deploy pode exigir habilitar **Settings → Pages → Build and deployment → Source: GitHub Actions** no repositório.
-
-## Banco de dados e segurança
-O frontend usa somente a chave pública (publishable) do Supabase. Nunca coloque uma chave service_role no navegador. As tabelas usam Row Level Security.
-
-## Liberar o primeiro administrador
-1. Cadastre-se no site com o e-mail que será o administrador.
-2. No Supabase, abra Authentication → Users, selecione o usuário e defina em **App Metadata** o campo `role` com valor `admin`.
-3. No SQL Editor, execute, substituindo pelo seu e-mail:
-
-```sql
-update public.profiles set role = 'admin' where email = 'SEU_EMAIL';
-```
-
-4. Saia e entre novamente no site. Não use User Metadata para definir permissões: o papel administrativo deve ficar em App Metadata.
+## Tecnologias
+- React 19 e Vite 7 na interface.
+- Supabase (PostgreSQL, autenticação, Row Level Security e Edge Functions).
+- Gemini por meio da Edge Function `ask-history`; a chave fica no ambiente seguro do Supabase, nunca no navegador.
+- GitHub Pages para publicação do frontend estático.
 
 ## Recursos
-Biblioteca, temas, videoaulas, cadastro/login, área do aluno e painel inicial de coordenação. O recurso “Pergunte à História” está identificado como preparação para integração futura; esta versão não chama API de IA paga.
+- Biblioteca de coleções e temas históricos.
+- Videoaulas e podcasts.
+- Assistente do Prof. Elton.
+- Cadastro, login e área do estudante.
+- Envio e acompanhamento de sugestões.
+- Painel administrativo para gerenciar conteúdos.
+- Desafios históricos com correção no banco de dados.
+- Ranking público com pontuação agregada, sem expor e-mails dos estudantes.
+
+## Formato das questões dos desafios
+No painel administrativo, em **Atividades → Questões**, use JSON neste formato:
+
+```json
+[
+  {
+    "question": "Em que ano começou a Primeira Guerra Mundial?",
+    "options": ["1912", "1914", "1916", "1918"],
+    "answer": 1
+  }
+]
+```
+
+O campo `answer` é o índice da opção correta, começando em zero. A pontuação é calculada pela função segura `submit_activity_attempt` no Supabase; não é confiável aceitar a pontuação enviada pelo navegador.
+
+## Publicação
+A branch `main` utiliza GitHub Actions para gerar e publicar o diretório `dist` no GitHub Pages. O site é estático; autenticação, banco de dados e IA continuam sendo atendidos pelo Supabase e Gemini.
 
 ## Custos e limites
-A hospedagem GitHub Pages e o projeto Supabase foram configurados em planos gratuitos. Os provedores podem alterar limites, regras de inatividade e condições dos planos; não há promessa de capacidade ilimitada. Não ativamos serviços pagos.
+A configuração busca permanecer nos planos gratuitos. GitHub Pages, Supabase e Gemini têm cotas, limites de uso e regras que podem mudar. Não há garantia de uso ilimitado nem de custo zero caso os limites gratuitos sejam ultrapassados. Nenhum serviço pago deve ser ativado sem autorização.
